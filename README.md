@@ -1,131 +1,66 @@
-<!-- Header Banner -->
-<p align="center">
-  <img src="https://res.cloudinary.com/dblcx62nm/image/upload/v1787105989/header_qfjisq.svg" width="100%" alt="Yehemia — Software Engineer" />
+# Yehemia
+
+**Information Systems Student** · Mobile, Web & Backend Developer  
+Building practical products across mobile and web, currently diving deeper into backend engineering with **Go**.
+
+<p>
+  <a href="https://gwanversee.my.id/"><img src="https://img.shields.io/badge/Portfolio-0369a1?style=flat-square&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
+  <a href="https://www.linkedin.com/in/yehemiagwan/"><img src="https://img.shields.io/badge/LinkedIn-1f2328?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzM4YmRmOCI%2BPHBhdGggZD0iTTE5IDNhMiAyIDAgMCAxIDIgMnYxNGEyIDIgMCAwIDEtMiAySDVhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMTRtLS41IDE1LjV2LTUuM2EzLjI2IDMuMjYgMCAwIDAtMy4yNi0zLjI2Yy0uODUgMC0xLjg0LjUyLTIuMjggMS4zdi0xLjExaC0yLjc5djguMzdoMi43OXYtNC45M2MwLS43Ny42Mi0xLjQgMS4zOS0xLjRhMS40IDEuNCAwIDAgMSAxLjQgMS40djQuOTNoMi43NU02Ljg4IDguNTZhMS42OCAxLjY4IDAgMCAwIDEuNjgtMS42OGMwLS45My0uNzUtMS42OS0xLjY4LTEuNjlhMS42OSAxLjY5IDAgMCAwLTEuNjkgMS42OWMwIC45My43NiAxLjY4IDEuNjkgMS42OG0xLjM5IDkuOTR2LTguMzdINS41djguMzdoMi43N3oiLz48L3N2Zz4%3D" alt="LinkedIn" /></a>
+  <a href="mailto:fortir64@gmail.com"><img src="https://img.shields.io/badge/Email-1f2328?style=flat-square&logo=gmail&logoColor=38bdf8" alt="Email" /></a>
+  <a href="https://www.instagram.com/yh.wann?igsh=MW1jcXFrZG5vcDQyYw=="><img src="https://img.shields.io/badge/Instagram-1f2328?style=flat-square&logo=instagram&logoColor=38bdf8" alt="Instagram" /></a>
 </p>
 
-<!-- Typing Animation -->
-<p align="center">
-  <a href="https://git.io/typing-svg">
-    <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=500&size=20&duration=3000&pause=1200&color=0EA5E9&center=true&vCenter=true&multiline=false&repeat=true&random=false&width=550&height=30" alt="Typing SVG" />
-  </a>
+<br/>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>About</h3>
+      <p>
+        I'm an Information Systems student at Satya Wacana Christian University (UKSW) who enjoys turning ideas into practical mobile and web applications while refining my product-thinking approach.
+      </p>
+      <p>
+        When I'm away from the keyboard, you'll mostly find me hiking and climbing mountains.
+      </p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>Current Focus</h3>
+      <ul>
+        <li>Deepening backend engineering with <strong>Go</strong></li>
+        <li>Developing mobile applications with <strong>Flutter</strong></li>
+        <li>Exploring scalable backend architecture</li>
+        <li>Assisting courses as an <strong>Assistant Lecturer</strong> at UKSW</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+<br/>
+
+### Tech Stack
+
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=go,dart,py,java,js,flutter,react,nextjs,svelte,tailwind,bootstrap,fastapi,flask,nodejs,postgres,mysql,firebase,supabase,git,docker,vscode,cloudflare&perline=11&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=go,dart,py,java,js,flutter,react,nextjs,svelte,tailwind,bootstrap,fastapi,flask,nodejs,postgres,mysql,firebase,supabase,git,docker,vscode,cloudflare&perline=11&theme=light" />
+    <img src="https://skillicons.dev/icons?i=go,dart,py,java,js,flutter,react,nextjs,svelte,tailwind,bootstrap,fastapi,flask,nodejs,postgres,mysql,firebase,supabase,git,docker,vscode,cloudflare&perline=11&theme=dark" alt="Tech Stack: Go, Dart, Python, Java, JavaScript, Flutter, React, Next.js, Svelte, SvelteKit, Tailwind CSS, Bootstrap, FastAPI, Flask, Node.js, PostgreSQL, MySQL, Firebase, Supabase, Git, Docker, VS Code, Cloudflare R2" />
+  </picture>
 </p>
 
 <br/>
 
-<!-- About Me -->
-## 🧑‍💻 About Me
+### Teaching
 
-I'm an Information Systems student passionate about building practical digital solutions through mobile and web development. Currently expanding into backend engineering learning **Go**, exploring modern architectures, and refining my product-thinking approach.
+Assistant Lecturer at Satya Wacana Christian University (UKSW), guiding students through programming and information systems fundamentals.
 
-When I'm not coding, you'll find me hiking and climbing mountains. 🏔️
-
-<br/>
-
-<!-- Current Focus -->
-## 🎯 Current Focus
-
-- Building **Sundevia** — a Sunday School management platform
-- Deepening backend engineering with **Go**
-- Developing mobile applications with **Flutter**
-- Exploring backend architecture & scalable application design
-
-<br/>
-
-<!-- Tech Stack -->
-## 🛠️ Tech Stack
-
-**Languages**
-
-![Dart](https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white)
-![Go](https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=coffeescript&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-
-**Mobile Development**
-
-![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
-
-**Web Development**
-
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
-![Svelte](https://img.shields.io/badge/Svelte-FF3E00?style=for-the-badge&logo=svelte&logoColor=white)
-![SvelteKit](https://img.shields.io/badge/SvelteKit-FF3E00?style=for-the-badge&logo=svelte&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
-
-**Backend Development**
-
-![Go](https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-
-**Database**
-
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
-![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white)
-
-**Tools & Infrastructure**
-
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![VS Code](https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge&logo=visual-studio-code&logoColor=white)
-![Cloudflare](https://img.shields.io/badge/Cloudflare_R2-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)
-
-<br/>
-
-<!-- Experience -->
-## 🎓 Academic & Teaching Experience
-
-**Assistant Lecturer** at Satya Wacana Christian University:
+<details>
+<summary>Courses taught (4)</summary>
 
 | Course | Topics |
-|--------|--------|
+| :--- | :--- |
 | **Analysis & Design of Information Systems** | System analysis, design, modeling concepts |
 | **Object Oriented Programming** | OOP fundamentals, classes, inheritance, polymorphism |
 | **Dasar Pemrograman Sistem Informasi** | Python fundamentals, basic programming |
 | **Pengenalan Teknologi Informasi** | HTML, CSS, JavaScript, Bootstrap |
 
-<br/>
-
-<!-- GitHub Stats -->
-## 📊 GitHub Statistics
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=Yehemia&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0d1117&title_color=0ea5e9&icon_color=38bdf8&text_color=94a3b8&ring_color=0ea5e9&custom_title=GitHub%20Stats" height="180" />
-  &nbsp;&nbsp;
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Yehemia&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1117&title_color=0ea5e9&text_color=94a3b8" height="180" />
-</p>
-
-<p align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=Yehemia&theme=tokyonight&hide_border=true&background=0d1117&ring=0ea5e9&fire=38bdf8&currStreakLabel=0ea5e9&sideLabels=94a3b8&dates=94a3b8" />
-</p>
-
-<br/>
-
-<!-- Connect -->
-## 📬 Connect With Me
-
-<p align="left">
-  <a href="mailto:fortir64@gmail.com">
-    <img src="https://img.shields.io/badge/Email-0ea5e9?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
-  </a>
-  &nbsp;
-  <a href="https://www.linkedin.com/in/yehemiagwan/">
-    <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-  </a>
-  &nbsp;
-  <a href="https://gwanversee.my.id/">
-    <img src="https://img.shields.io/badge/Portfolio-0ea5e9?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" />
-  </a>
-    &nbsp;
-  <a href="https://www.instagram.com/yh.wann?igsh=MW1jcXFrZG5vcDQyYw==">
-    <img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" />
-  </a>
-</p>
-
----
+</details>
