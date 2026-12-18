@@ -40,11 +40,9 @@ Building practical products across mobile and web, currently diving deeper into 
 ### Tech Stack
 
 <p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=go,dart,py,java,js,flutter,react,nextjs,svelte,tailwind,bootstrap,fastapi,flask,nodejs,postgres,mysql,firebase,supabase,git,docker,vscode,cloudflare&perline=11&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=go,dart,py,java,js,flutter,react,nextjs,svelte,tailwind,bootstrap,fastapi,flask,nodejs,postgres,mysql,firebase,supabase,git,docker,vscode,cloudflare&perline=11&theme=light" />
-    <img src="https://skillicons.dev/icons?i=go,dart,py,java,js,flutter,react,nextjs,svelte,tailwind,bootstrap,fastapi,flask,nodejs,postgres,mysql,firebase,supabase,git,docker,vscode,cloudflare&perline=11&theme=dark" alt="Tech Stack: Go, Dart, Python, Java, JavaScript, Flutter, React, Next.js, Svelte, SvelteKit, Tailwind CSS, Bootstrap, FastAPI, Flask, Node.js, PostgreSQL, MySQL, Firebase, Supabase, Git, Docker, VS Code, Cloudflare R2" />
-  </picture>
+  <img src="https://skillicons.dev/icons?i=go,dart,py,java,js,flutter,react&theme=dark" alt="Tech stack: go,dart,py,java,js,flutter,react" /><br/>
+  <img src="https://skillicons.dev/icons?i=nextjs,svelte,tailwind,bootstrap,fastapi,flask,nodejs&theme=dark" alt="Tech stack: nextjs,svelte,tailwind,bootstrap,fastapi,flask,nodejs" /><br/>
+  <img src="https://skillicons.dev/icons?i=postgres,mysql,firebase,supabase,git,docker,vscode,cloudflare&theme=dark" alt="Tech stack: postgres,mysql,firebase,supabase,git,docker,vscode,cloudflare" /><br/>
 </p>
 
 <br/>
