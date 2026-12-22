@@ -47,8 +47,18 @@ function projectTile(p, i, live, t) {
     meta += text(mx + 15, my, fmt(live.stars), { f: "mono", size: 10.5, fill: t.muted });
     mx += 15 + width(fmt(live.stars), "mono", 10.5) + 12;
   }
-  const lang = live?.language || p.stack?.[0];
-  if (lang) { meta += text(mx, my, lang, { f: "mono", size: 10.5, fill: t.faint }); mx += width(lang, "mono", 10.5) + 12; }
+  // stack items that fit whole before the "Live" pill (never cut mid-word)
+  const items = p.stack?.length ? p.stack : live?.language ? [live.language] : [];
+  if (items.length) {
+    const room = w - P - mx - (p.url ? 46 + 12 : 0);
+    const shown = [];
+    for (const it of items) {
+      if (shown.length === 3 || width([...shown, it].join(" · "), "mono", 10.5) > room) break;
+      shown.push(it);
+    }
+    const line = shown.length ? shown.join(" · ") : truncate(items[0], "mono", 10.5, room);
+    meta += text(mx, my, line, { f: "mono", size: 10.5, fill: t.faint });
+  }
   if (p.url) meta += sq(w - P - 46, my - 13, 46, 18, { r: "pill", fill: GROUP.projects.shape }) + label(w - P - 23, my - 0.5, "Live", { fill: PAL.ink, size: 9, anchor: "middle" });
   b += anim(meta, "fade");
   return { w, h, body: b, bg: t.surface, stroke: t.stroke, title: `${p.name}: ${p.description}` };

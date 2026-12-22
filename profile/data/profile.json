@@ -27,8 +27,8 @@
       "start": "2026-02",
       "end": "2026-07",
       "highlights": [
-        "Built and released a cross-platform property management SaaS app with in-app subscriptions and automated daily push notifications.",
-        "Used Flutter, Dart, Provider, Riverpod, Firebase (Auth, FCM, Cloud Functions), and RevenueCat to deploy on Google Play Store and App Store."
+        "Property management SaaS app on both stores",
+        "Flutter, Riverpod, Firebase, RevenueCat"
       ] 
     },
     {
@@ -37,8 +37,8 @@
       "start": "2025-11",
       "end": "2026-01",
       "highlights": [
-        "Built a responsive e-commerce website and a web-based Point of Sale (POS) interface, connecting dynamic data with the backend team.",
-        "Used Next.js, Tailwind CSS, HTML, CSS, Bootstrap, and REST APIs."
+        "E-commerce site and web POS interface",
+        "Next.js, Tailwind CSS, REST APIs"
       ]
     }
   ],
