@@ -1,62 +1,80 @@
-import { text, label, anim, sq, rollNumber, delayed, shapes, deco, fmt } from "../render/svg.mjs";
+// Row 2 (Left, 40%): GitHub Contributions Ledger on adaptive Light/Dark editorial sheet.
+import { text, label, anim, rollNumber, fmt } from "../render/svg.mjs";
 import { fit } from "../render/fonts.mjs";
-import { LOUD, PAL, R } from "../render/theme.mjs";
+import { R } from "../render/theme.mjs";
+import { indexHeader } from "../render/motifs.mjs";
 import { W } from "./kit.mjs";
 
-const C = LOUD.stats;
-export const ROW_H = 540; // shared with activity so the pair lines up
+export const ROW_H = 440; // shared with activity.mjs (w60)
 
 export function tiles({ stats, profile }) {
-  return [{ key: "stats", slot: "half", group: "stats", href: `https://github.com/${profile.handle}`, alt: `GitHub stats: ${fmt(stats.allTime.contributions)} contributions all time`, draw: () => draw(stats) }];
+  return [
+    {
+      key: "stats",
+      slot: "w40",
+      group: "stats",
+      href: `https://github.com/${profile.handle}`,
+      alt: `GitHub stats: ${fmt(stats.allTime.contributions)} contributions all time`,
+      draw: (t) => draw(stats, t),
+    },
+  ];
 }
 
-function draw(stats) {
-  const w = W.half, h = ROW_H, P = R.pad + 8;
+function draw(stats, t) {
+  const w = W.w40, h = ROW_H, P = R.pad;
+  const iw = w - P * 2;
   const a = stats.allTime, r = stats.recent;
   const since = stats.createdAt.slice(0, 4);
-  let b = anim(label(P, P + 14, `GitHub · since ${since}`, { fill: C.accent }), "rise");
 
-  // giant number, tiny caption
+  let b = anim(
+    indexHeader(P, P + 10, iw, "01", "CONTRIBUTIONS", stats.sample ? `SAMPLE · SINCE ${since}` : `SINCE ${since}`, {
+      accent: t.accent,
+      text: t.ruleStrong,
+      muted: t.muted,
+      rule: t.rule,
+    }),
+    "fade"
+  );
+
+  // Giant editorial serif metric
   const n = fmt(a.contributions);
-  const size = fit(n, "display", 112, w - P * 2);
-  b += anim(rollNumber(P - 4, P + 28 + size * 0.8, n, { size, fill: C.fg, delay: 0.25 }), "rise");
-  let y = P + 28 + size * 0.8 + 30;
-  b += anim(text(P, y, "contributions, all time", { f: "displaySemi", size: 22, fill: C.fg }), "rise");
-  y += 24;
-  b += anim(text(P, y, `+${fmt(r.contributions)} in the last 12 months`, { f: "mono", size: 12, fill: C.sub }), "rise");
+  const size = fit(n, "display", 78, iw);
+  const numY = P + 40 + size * 0.85;
+  b += anim(rollNumber(P - 2, numY, n, { size, fill: t.text, delay: 0.2 }), "rise");
+  b += anim(text(P, numY + 26, "contributions, all time", { f: "displaySemi", size: 17, fill: t.text }), "rise");
+  b += anim(text(P, numY + 46, `+${fmt(r.contributions)} in the last 12 months`, { f: "mono", size: 11, fill: t.accent }), "fade");
 
-  // monthly contributions, last 12 months: bars grow in sequence
-  const months = stats.activity.monthly.slice(-12);
-  const mMax = Math.max(...months.map(([, v]) => v), 1);
-  const cy0 = y + 22, chH = h - R.pad - 92 * 2 - 10 - 26 - cy0 - 18;
-  const bw = (w - P * 2 - 11 * 6) / 12;
-  months.forEach(([m, v], i) => {
-    const bh = Math.max(4, (v / mMax) * chH);
-    const isMax = v === mMax;
-    b += delayed(sq(P + i * (bw + 6), cy0 + chH - bh, bw, bh, { r: Math.min(R.chip, bw / 2), fill: isMax ? PAL.lime : PAL.paper, opacity: isMax ? 1 : 0.28 }), "grow", 0.55 + i * 0.04);
-    b += text(P + i * (bw + 6) + bw / 2, cy0 + chH + 15, "JFMAMJJASOND"[Number(m.slice(5, 7)) - 1], { f: "mono", size: 9, fill: isMax ? C.accent : C.sub, anchor: "middle" });
-  });
-
-  // 2x3 grid of translucent tiles (concentric: R.tile inside R.card with R.pad inset)
+  // 2 x 3 Swiss hairline-ruled ledger table (generous 150px per cell)
   const items = [
-    ["Commits", a.commits], ["Pull requests", a.prs], ["Code reviews", a.reviews],
-    ["Issues", a.issues], ["Stars earned", stats.repos.stars], ["Followers", stats.followers],
+    ["Commits", a.commits],
+    ["Pull requests", a.prs],
+    ["Code reviews", a.reviews],
+    ["Issues", a.issues],
+    ["Stars earned", stats.repos.stars],
+    ["Followers", stats.followers],
   ];
-  const G = 10, cols = 3, tw = (w - R.pad * 2 - G * (cols - 1)) / cols, th = 92;
-  const gy = h - R.pad - th * 2 - G;
-  items.forEach(([lab, v], i) => {
-    const cx = R.pad + (i % cols) * (tw + G), cy = gy + Math.floor(i / cols) * (th + G);
-    let c = sq(0, 0, tw, th, { fill: PAL.paper, opacity: 0.12 });
-    c += label(14, 26, lab, { fill: C.sub, size: 9.5 });
-    c += rollNumber(13, 70, fmt(v), { size: fit(fmt(v), "display", 32, tw - 26), fill: C.fg, delay: 0.5 + i * 0.06 });
+  const topY = numY + 66;
+  const tableH = h - P - topY;
+  const rowH = tableH / 3;
+  const colW = iw / 2;
+
+  // Outer top/bottom rules + inner dividers
+  b += `<line x1="${P}" y1="${topY}" x2="${w - P}" y2="${topY}" stroke="${t.ruleStrong}" stroke-width="1"/>`;
+  b += `<line x1="${P + colW}" y1="${topY}" x2="${P + colW}" y2="${topY + tableH}" stroke="${t.rule}" stroke-width="1"/>`;
+  for (let row = 1; row <= 3; row++) {
+    const ry = topY + row * rowH;
+    b += `<line x1="${P}" y1="${ry}" x2="${w - P}" y2="${ry}" stroke="${t.rule}" stroke-width="1"/>`;
+  }
+
+  items.forEach(([lab, val], i) => {
+    const col = i % 2, row = Math.floor(i / 2);
+    const cx = P + col * colW + (col === 1 ? 14 : 2);
+    const cy = topY + row * rowH;
+    const vs = fmt(val);
+    let c = label(0, 18, lab, { fill: t.faint, size: 9.5 });
+    c += rollNumber(0, rowH - 14, vs, { size: fit(vs, "display", 28, colW - 20), fill: t.text, delay: 0.35 + i * 0.05 });
     b += anim(c, "rise", cx, cy);
   });
 
-  const decor =
-    deco(shapes.blob(w - 40, 60, 120, PAL.violet, 0.9), "fade", 0) +
-    deco(shapes.rings(w - 30, 40, 40, PAL.paper, 5, 18, 1.3, 0.22), "spin", 0.15) +
-    deco(shapes.sparkle(w - 70, 196, 20, PAL.lime), "spin", 0.5, true) +
-    shapes.grain(w, h, 0.07);
-
-  return { w, h, body: b, decor, bg: C.bg, title: `GitHub stats: ${n} contributions all time` };
+  return { w, h, body: b, bg: t.surface, stroke: t.rule, title: `GitHub stats: ${n} contributions all time` };
 }

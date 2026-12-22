@@ -1,58 +1,83 @@
-import { text, label, anim, delayed, drawAttrs, shapes, deco } from "../render/svg.mjs";
-import { truncate, width } from "../render/fonts.mjs";
-import { GROUP, accentText, PAL, R } from "../render/theme.mjs";
+// Row 3 (Left, 60%): Chronological Career Ledger (2-column date + role/highlights).
+import { text, label, anim, box } from "../render/svg.mjs";
+import { truncate } from "../render/fonts.mjs";
+import { R } from "../render/theme.mjs";
+import { indexHeader } from "../render/motifs.mjs";
 import { W, fmtYM } from "./kit.mjs";
 
-export const ROW_H = 500;
+export const ROW_H = 468; // shared with education.mjs (w40)
 const MAX = 3;
 
 export function tiles({ profile, stats }) {
-  return [{ key: "experience", slot: "half", group: "career", href: profile.linkedin?.experience || profile.website, alt: `Experience: ${profile.current.role} at ${profile.current.company}`, draw: (t) => draw(profile, t, stats.recent.days.at(-1)?.date) }];
+  const lead = profile.current || profile.experience[0];
+  return [
+    {
+      key: "experience",
+      slot: "w60",
+      group: "career",
+      href: profile.linkedin?.experience || profile.website,
+      alt: `Experience: ${lead.role} at ${lead.company}`,
+      draw: (t) => draw(profile, t, stats.recent.days.at(-1)?.date),
+    },
+  ];
 }
 
 const months = (ym) => Number(ym.slice(0, 4)) * 12 + Number(ym.slice(5, 7));
 
-// asOf comes from the snapshot (last calendar day), never the clock, so output stays deterministic.
 function draw(profile, t, asOf = "2026-01") {
-  const w = W.half, h = ROW_H, P = R.pad + 8;
-  const acc = accentText("experience", t);
-  // the one loud element: total years as a display number in the accent colour
+  const w = W.w60, h = ROW_H, P = R.pad;
+  const iw = w - P * 2;
   const first = Math.min(...profile.experience.map((e) => months(e.start)));
   const yrs = Math.max(1, Math.floor((months(asOf) - first) / 12));
-  let b = anim(label(P, P + 14, "Experience", { fill: t.muted }), "rise");
-  b += anim(text(w - P, P + 52, `${yrs}+`, { f: "display", size: 56, fill: acc, anchor: "end" }), "pop");
-  b += anim(label(w - P, P + 70, "years building", { fill: t.faint, size: 9.5, anchor: "end" }), "fade");
+
+  let b = anim(
+    indexHeader(P, P + 10, iw, "02", "EXPERIENCE", `${yrs}+ YRS · LINKEDIN ↗`, {
+      accent: t.accent,
+      text: t.ruleStrong,
+      muted: t.muted,
+      rule: t.rule,
+    }),
+    "fade"
+  );
 
   const items = profile.experience.slice(0, MAX);
-  let y = P + 92;
-  const lineX = P + 6;
-  const tops = [];
+  const dateColW = 112;
+  const divX = P + dateColW;
+  const contentX = divX + 18;
+  const contentW = w - P - contentX;
+
+  const startY = P + 40;
+  const availH = h - P - startY;
+  const rowH = availH / items.length;
+
+  // Vertical ledger spine between date column and content column
+  b += `<line x1="${divX}" y1="${startY}" x2="${divX}" y2="${h - P}" stroke="${t.rule}" stroke-width="1"/>`;
+
   items.forEach((e, i) => {
-    const hl = (e.highlights || []).slice(0, 2);
-    const rowH = 64 + hl.length * 21 + 18;
-    tops.push(y);
-    const tx = P + 28, tw = w - tx - P;
-    let c = text(tx, 0, truncate(e.role, "display", 19, tw), { f: "display", size: 19, fill: t.text });
-    c += text(tx, 22, truncate(e.company, "regular", 13, tw), { f: "regular", size: 13, fill: t.muted });
-    c += label(tx, 42, `${fmtYM(e.start)} — ${e.end ? fmtYM(e.end) : "now"}`, { fill: e.end ? t.faint : acc, size: 10 });
-    hl.forEach((s, j) => {
-      c += `<circle cx="${tx + 3}" cy="${60 + j * 21}" r="1.6" fill="${t.faint}"/>`;
-      c += text(tx + 12, 64 + j * 21, truncate(s, "regular", 12.5, tw - 12), { f: "regular", size: 12.5, fill: t.muted });
+    const ry = startY + i * rowH;
+    const isCur = !e.end;
+
+    if (i > 0) {
+      b += `<line x1="${P}" y1="${ry}" x2="${w - P}" y2="${ry}" stroke="${t.rule}" stroke-width="1"/>`;
+    }
+
+    // Left column: sharp status marker + stacked mono dates
+    let left = box(0, 14, 6, 6, { r: 1, fill: isCur ? t.coral : "none", stroke: isCur ? t.coral : t.faint });
+    left += label(14, 20, fmtYM(e.start), { fill: isCur ? t.accent : t.muted, size: 9.5 });
+    left += label(14, 35, `TO ${fmtYM(e.end)}`, { fill: isCur ? t.text : t.faint, size: 9 });
+    b += anim(left, "fade", P, ry);
+
+    // Right column: Role, Company, and up to 2 crisp highlights
+    let right = text(0, 24, truncate(e.role, "displaySemi", 18, contentW), { f: "displaySemi", size: 18, fill: t.text });
+    right += text(0, 44, truncate(e.company, "semibold", 12, contentW), { f: "semibold", size: 12, fill: t.muted });
+    (e.highlights || []).slice(0, 2).forEach((hl, j) => {
+      const hy = 68 + j * 21;
+      right += `<line x1="0" y1="${hy - 4}" x2="6" y2="${hy - 4}" stroke="${t.accent}" stroke-width="1.2"/>`;
+      right += text(12, hy, truncate(hl, "regular", 12.5, contentW - 12), { size: 12.5, fill: t.muted });
     });
-    b += anim(c, "rise", 0, y);
-    y += rowH;
+    b += anim(right, "rise", contentX, ry);
   });
 
-  // timeline: spine draws down, then the dots pop in order
-  b += `<path d="M${lineX} ${tops[0] - 4}V${tops[tops.length - 1] - 4}" stroke="${t.stroke}" stroke-width="2"${drawAttrs(0.3)}/>`;
-  tops.forEach((ty, i) => {
-    const cur = !items[i].end;
-    b += delayed(`<circle cx="${lineX}" cy="${ty - 5}" r="${cur ? 7 : 5}" fill="${cur ? GROUP.experience.shape : t.surface}" stroke="${cur ? GROUP.experience.shape : t.faint}" stroke-width="1.5"/>`, "pop", 0.35 + i * 0.22);
-  });
-  if (profile.experience.length > MAX)
-    b += anim(text(P + 28, h - R.pad - 6, `+${profile.experience.length - MAX} earlier roles, see LinkedIn`, { f: "mono", size: 11, fill: t.faint }), "fade");
-
-  const decor = deco(shapes.wedge(w, h, 90, GROUP.experience.shape, 180, 270), "drift", 0.4) +
-    deco(shapes.sparkle(w - 34, h - 34, 10, t.name === "dark" ? PAL.ink : PAL.paper), "spin", 0.7);
-  return { w, h, body: b, decor, bg: t.surface, stroke: t.stroke, title: `Experience: ${profile.current.role} at ${profile.current.company}` };
+  const lead = profile.current || profile.experience[0];
+  return { w, h, body: b, bg: t.surface, stroke: t.rule, title: `Experience: ${lead.role} at ${lead.company}` };
 }

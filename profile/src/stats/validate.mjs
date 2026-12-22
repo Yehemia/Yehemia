@@ -13,9 +13,11 @@ export function validateProfile(p) {
   str(p.location, "location");
   str(p.email, "email");
   str(p.availability, "availability");
-  if (!p.current || typeof p.current !== "object") fail("current", "expected object");
-  str(p.current.role, "current.role");
-  str(p.current.company, "current.company");
+  if (p.current != null) {
+    if (typeof p.current !== "object") fail("current", "expected object or null");
+    str(p.current.role, "current.role");
+    str(p.current.company, "current.company");
+  }
   arr(p.experience, "experience").forEach((e, i) => {
     str(e.role, `experience[${i}].role`);
     str(e.company, `experience[${i}].company`);

@@ -5,22 +5,8 @@
   "tagline": "Mobile, web and backend developer, diving deeper into Go.",
   "location": "Salatiga, Central Java, Indonesia",
   "availability": "Open to collaborate",
-  "current": {
-    "role": "Assistant Lecturer",
-    "company": "Satya Wacana Christian University (UKSW)",
-    "since": "2025-01"
-  },
+  "current": null,
   "experience": [
-    {
-      "role": "Assistant Lecturer",
-      "company": "Satya Wacana Christian University (UKSW)",
-      "start": "2025-01",
-      "end": null,
-      "highlights": [
-        "Teaching OOP, Python and web fundamentals",
-        "Guiding students in system analysis and design"
-      ]
-    },
     {
       "role": "Mobile Application Developer",
       "company": "MEDIA DATA SOLUSINDO",
@@ -29,7 +15,17 @@
       "highlights": [
         "Property management SaaS app on both stores",
         "Flutter, Riverpod, Firebase, RevenueCat"
-      ] 
+      ]
+    },
+    {
+      "role": "Assistant Lecturer",
+      "company": "Satya Wacana Christian University (UKSW)",
+      "start": "2025-09",
+      "end": "2026-07",
+      "highlights": [
+        "Led lab practicums across 4 FTI courses",
+        "OOP, System Analysis (UML/DFD), Python, Web"
+      ]
     },
     {
       "role": "Frontend Engineer",
@@ -50,10 +46,10 @@
     }
   ],
   "courses": [
-    { "name": "Analysis & Design of Information Systems", "topic": "System analysis, design, modeling, Design System" },
-    { "name": "Object Oriented Programming", "topic": "Classes, inheritance, polymorphism, Java" },
-    { "name": "Dasar Pemrograman Sistem Informasi", "topic": "Python fundamentals" },
-    { "name": "Pengenalan Teknologi Informasi", "topic": "HTML, CSS, JavaScript, Bootstrap, Figma" }
+    { "name": "Object Oriented Programming", "period": "MAR–JUL 26", "topic": "OOP pillars, debugging, Java" },
+    { "name": "Analysis & Design of IS", "period": "MAR–JUL 26", "topic": "DFD, UML, database architecture" },
+    { "name": "Dasar Pemrograman SI", "period": "SEP–DEC 25", "topic": "Python fundamentals & logic" },
+    { "name": "Pengantar Teknologi Informasi", "period": "SEP–DEC 25", "topic": "HTML, CSS, JS, Bootstrap" }
   ],
   "certifications": [],
   "projects": [
@@ -66,7 +62,7 @@
     },
     {
       "name": "Smart Photo Curation Assistant",
-      "description": "Computer Vision photo curation platform that helps photographers review facial expressions and organize selections. Built with Next.js, FastAPI, Celery, and ONNX Runtime CPU, using Cloudflare R2 and TiDB Cloud—deployed on Vercel without a VPS.",
+      "description": "Computer Vision photo curation platform that helps photographers review facial expressions and organize selections via serverless inference on Vercel without a VPS.",
       "stack": [
         "Next.js 16",
         "Tailwind CSS v4",

@@ -6,9 +6,11 @@ import { fileURLToPath } from "node:url";
 import { deriveActivity, languageShares, yearsOnGitHub, capCertifications } from "../src/stats/derive.mjs";
 import { validateProfile } from "../src/stats/validate.mjs";
 import { loadFonts } from "../src/render/fonts.mjs";
-import { rollNumber, sqPath, resetAnim } from "../src/render/svg.mjs";
-import { sanitizeIcon } from "../src/icons.mjs";
+import { rollNumber, boxPath, resetAnim } from "../src/render/svg.mjs";
+import { crosshair, rulerTicks, doubleRule } from "../src/render/motifs.mjs";
+import { sanitizeIcon, loadStackIcons } from "../src/icons.mjs";
 import { renderReadme } from "../src/readme.mjs";
+import { SLOT } from "../src/cards/kit.mjs";
 import { R } from "../src/render/theme.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -19,7 +21,6 @@ test("streaks: current and longest", () => {
   const a = deriveActivity(mk([1, 1, 0, 1, 1, 1, 0, 2]));
   assert.equal(a.longestStreak, 3);
   assert.equal(a.currentStreak, 1);
-  // today empty: streak counts from yesterday
   const b = deriveActivity(mk([1, 1, 1, 0]));
   assert.equal(b.currentStreak, 3);
   assert.equal(b.activeDays, 3);
@@ -54,6 +55,43 @@ test("validator rejects bad shapes", () => {
   assert.throws(() => validateProfile({ name: "x" }), /handle/);
 });
 
+test("asymmetric editorial slots sum to full row width", () => {
+  assert.equal(SLOT.w65 + SLOT.w35, SLOT.full);
+  assert.equal(SLOT.w60 + SLOT.w40, SLOT.full);
+  assert.equal(SLOT.half * 2, SLOT.full);
+  assert.equal(SLOT.quarter * 4, SLOT.full);
+});
+
+test("editorial frame and geometric motifs produce valid SVG paths", () => {
+  assert.equal(R.frame, 6);
+  assert.equal(R.panel, 4);
+  assert.equal(R.chip, 2);
+  const rounded = boxPath(0, 0, 100, 60, R.frame);
+  assert.match(rounded, /^M6 0H94A6 6/);
+  assert.ok(rounded.endsWith("Z"));
+  const sharp = boxPath(0, 0, 100, 60, 0);
+  assert.equal(sharp, "M0 0H100V60H0Z");
+  assert.match(crosshair(50, 50, 8), /<path d="M/);
+  assert.match(rulerTicks(0, 10, 80), /<path d="M0 10H80/);
+  assert.match(doubleRule(0, 10, 100, { primary: "#181A1F" }), /stroke-width="1\.5"/);
+});
+
+test("cards never set corner radii by hand (all go through box()/R tokens)", async () => {
+  const dir = path.join(ROOT, "src", "cards");
+  for (const f of await readdir(dir)) {
+    const src = await readFile(path.join(dir, f), "utf8");
+    assert.doesNotMatch(src, /\brx=|\bry=/, `${f} uses a raw rx/ry`);
+  }
+});
+
+test("hybrid icon loader resolves custom antigravity icon and sanitized skillicons offline", async () => {
+  const p = JSON.parse(await readFile(path.join(ROOT, "data", "profile.json"), "utf8"));
+  const icons = await loadStackIcons(p, { offline: true });
+  assert.ok(icons.antigravity?.light && icons.antigravity?.dark, "missing custom antigravity icon");
+  assert.ok(icons.rust?.light && icons.rust?.dark, "missing cached rust icon");
+  assert.ok(icons.go?.light && icons.flutter?.dark, "missing core skillicons");
+});
+
 test("generated SVGs are safe, sized and titled", async () => {
   const dir = path.join(ROOT, "dist", "cards");
   const files = (await readdir(dir)).filter((f) => f.endsWith(".svg"));
@@ -64,15 +102,12 @@ test("generated SVGs are safe, sized and titled", async () => {
     assert.match(svg, /^<svg [^>]*xmlns="http:\/\/www\.w3\.org\/2000\/svg"/, `${f} missing svg root`);
     assert.match(svg, /<title>[^<]+<\/title>/, `${f} missing <title>`);
     assert.doesNotMatch(svg, /<script|<foreignObject|<image/i, `${f} has forbidden element`);
-    // no external http(s) refs except the xmlns namespace
     const external = svg.replace(/xmlns="http:\/\/www\.w3\.org\/2000\/svg"/g, "").match(/https?:\/\//);
     assert.equal(external, null, `${f} references external URL`);
-    // balanced tags: parses as XML-ish (every <g> closed, quotes balanced per tag)
     const opens = (svg.match(/<g[\s>]/g) || []).length;
     const closes = (svg.match(/<\/g>/g) || []).length;
     assert.equal(opens, closes, `${f} unbalanced <g> tags`);
     assert.doesNotMatch(svg, /&(?!amp;|lt;|gt;|quot;|#)/, `${f} has unescaped ampersand`);
-    // deterministic: no timestamps
     assert.doesNotMatch(svg, /\d{4}-\d{2}-\d{2}T\d{2}:/, `${f} contains a timestamp`);
   }
 });
@@ -83,7 +118,6 @@ test("digit-roll: one 0-9 strip per digit, final value at rest, separators stati
   const out = rollNumber(0, 100, "10,086", { size: 40, fill: "#000" });
   const strips = out.match(/<g class="roll" style="--from:([\d.]+)px/g);
   assert.equal(strips.length, 5, "five digits, comma is not rolled");
-  // every strip holds 0..9 and the final digit sits on the baseline (y=100)
   for (const [i, d] of [..."10086"].entries()) {
     const strip = out.split('<g class="roll"')[i + 1].split("</g>")[0];
     assert.equal((strip.match(/<text /g) || []).length, 10);
@@ -105,23 +139,6 @@ test("certifications: max 2 per issuer, newest first, overflow counted", () => {
   assert.equal(capCertifications(certs, 2, 3).shown.length, 3);
 });
 
-test("squircle: concentric radius tokens and a closed continuous path", () => {
-  assert.equal(R.tile, R.card - R.pad);
-  assert.equal(R.chip, R.tile - R.inset);
-  const d = sqPath(0, 0, 100, 60, 16);
-  assert.match(d, /^M20 0H80C98.2 0 100 1.8 100 20/); // 1.25·r ramp, 0.09·a control
-  assert.ok(d.endsWith("Z"));
-  assert.match(sqPath(0, 0, 100, 20, 10), /A10 10/); // r = h/2 -> capsule
-});
-
-test("cards never set corner radii by hand (all go through sq()/R tokens)", async () => {
-  const dir = path.join(ROOT, "src", "cards");
-  for (const f of await readdir(dir)) {
-    const src = await readFile(path.join(dir, f), "utf8");
-    assert.doesNotMatch(src, /\brx=|\bry=/, `${f} uses a raw rx/ry`);
-  }
-});
-
 test("icon sanitizer strips images, scripts, external refs and namespaces ids", () => {
   const raw = `<svg width="48" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0,0)"><svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
     <script>alert(1)</script><image href="https://evil.test/x.png"/><a href="https://x"><path d="M0"/></a>
@@ -134,18 +151,19 @@ test("icon sanitizer strips images, scripts, external refs and namespaces ids", 
   assert.throws(() => sanitizeIcon('<svg><path d="x" fill="url(http://a)"/></svg>', "n"), /external/);
 });
 
-test("README generator: every tile linked or intentionally unlinked, no emoji, no target=", () => {
+test("README generator: asymmetric percentages, links, no whitespace between tiles", () => {
   const tiles = [
-    { key: "a", slot: "full", href: "https://x.test/?a=1&b=2", alt: "A <b>", themed: true },
-    { key: "b", slot: "third", group: "g", href: "https://y.test", alt: "B" },
-    { key: "c", slot: "third", group: "g", href: "mailto:me@x.test", alt: "C" },
+    { key: "a", slot: "w65", group: "top", href: "https://x.test/?a=1&b=2", alt: "A <b>", themed: true },
+    { key: "b", slot: "w35", group: "top", href: "https://y.test", alt: "B" },
+    { key: "c", slot: "half", group: "mid", href: "mailto:me@x.test", alt: "C" },
   ];
-  const md = renderReadme({ profile: { handle: "me" } }, tiles, "<!-- tiles: a -->\n<div><!-- tiles: g --></div> {{handle}}");
-  assert.match(md, /<a href="https:\/\/x.test\/\?a=1&amp;b=2"><picture><source media="\(prefers-color-scheme: dark\)" srcset="profile\/dist\/cards\/a-dark.svg"><img src="profile\/dist\/cards\/a-light.svg" width="100%" alt="A &lt;b>"><\/picture><\/a>/);
+  const md = renderReadme({ profile: { handle: "me" } }, tiles, "<div><!-- tiles: top --><!-- tiles: mid --></div> {{handle}}");
+  assert.match(md, /width="65%"/);
+  assert.match(md, /width="35%"/);
+  assert.match(md, /width="50%"/);
   assert.match(md, /<\/a><a href="mailto:/, "no whitespace between inline tiles");
-  assert.match(md, /width="33.33%"/);
   assert.match(md, / me$/);
-  assert.throws(() => renderReadme({ profile: { handle: "me" } }, tiles, "<!-- tiles: a -->"), /not placed/);
+  assert.throws(() => renderReadme({ profile: { handle: "me" } }, tiles, "<!-- tiles: top -->"), /not placed/);
 });
 
 test("generated README.md: all local tiles exist, links everywhere, no emoji, no target=", async () => {
@@ -154,7 +172,7 @@ test("generated README.md: all local tiles exist, links everywhere, no emoji, no
   for (const [, f] of md.matchAll(/profile\/dist\/cards\/([^"]+\.svg)/g)) assert.ok(files.has(f), `README references missing ${f}`);
   assert.doesNotMatch(md, /target=|\sstyle=|\sclass=|readme-typing-svg/);
   assert.doesNotMatch(md, /\p{Extended_Pictographic}/u, "README contains an emoji");
-  for (const k of ["project-", "social-", "cta-"]) {
+  for (const k of ["hero-masthead", "experience", "project-", "social-", "footer"]) {
     const imgs = [...md.matchAll(new RegExp(`(<a href="[^"]+">)?(<picture>[^]*?)?<img src="profile/dist/cards/${k}[^"]*"`, "g"))];
     assert.ok(imgs.length, `no ${k} tiles`);
     for (const m of imgs) assert.ok(m[0].includes("<a href="), `${k} tile not linked`);

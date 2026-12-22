@@ -1,80 +1,98 @@
-// Design tokens. Palette: "Creator OS" (Ink, Slate, Paper, Soft Yellow, Coral Accent).
-// Loud saturated cards alternate with calm neutral ones.
+// Design tokens: Swiss Editorial Dossier on the Creator OS palette.
+// Sharp architectural frames, 1px hairline rules, and high-contrast light/dark surfaces.
 
-// Radius tokens. Corners are concentric: an inner radius is always outer radius − inset,
-// so nested curves share one centre. All corners are drawn as continuous-curvature
-// squircles by sq() in svg.mjs; pills use height/2.
-//   card 36 ─(pad 20)→ tile 16 ─(inset 10)→ chip 6 ; pill = h/2 ; heatmap cell 2
-export const R = { card: 36, pad: 20, tile: 16, inset: 10, chip: 6, cell: 2 };
-R.tile = R.card - R.pad;
-R.chip = R.tile - R.inset;
+export const R = { frame: 6, panel: 4, chip: 2, cell: 1, pad: 24 };
 
-// Transparent outer padding baked into every SVG: two adjacent images => 2 * GUTTER visual gap.
-export const GUTTER = 8;
-export const GUTTER_Y = 8;
-// README widths: each SVG is laid out on a 900-unit row (incl. gutters), so 1/2 = 450, 1/3 = 300, 1/4 = 225.
+// Transparent outer padding baked into every SVG: two adjacent tiles meet with a 12px editorial gap.
+export const GUTTER = 6;
+export const GUTTER_Y = 6;
 export const ROW = 900;
 
-// Creator OS palette. Legacy token names are kept so card code stays unchanged:
-// blue/violet are the Slate family, lime is Soft Yellow, orange is Coral, pink/lavender/teal are tints.
+// Creator OS core palette (5 exact colors).
 export const PAL = {
   ink: "#181A1F",
+  slate: "#59606B",
   paper: "#F7F3EA",
-  blue: "#59606B", // Slate
-  violet: "#3A3F49", // deep slate
-  lime: "#FFE39A", // Soft Yellow
-  orange: "#FF7A66", // Coral Accent
-  pink: "#FFB4A6", // light coral
-  lavender: "#D9D3C3", // warm sand
-  teal: "#E9DFC4", // pale sand
+  yellow: "#FFE39A",
+  coral: "#FF7A66",
 };
 
-// Per-card signature colours. fg = main text, sub = secondary text (>=4.5:1 on bg), accent = shapes/highlights.
+// Theme-independent editorial cover & feature surfaces (all contrast pairs >= 4.5:1 WCAG AA).
 export const LOUD = {
-  hero: { bg: PAL.ink, fg: PAL.paper, sub: "#C9C6BF", accent: PAL.lime },
-  stats: { bg: PAL.blue, fg: PAL.paper, sub: "#ECE7DB", accent: PAL.lime },
-  activity: { bg: PAL.lime, fg: PAL.ink, sub: "#4A3C12", accent: PAL.blue },
-  footer: { bg: PAL.ink, fg: PAL.paper, sub: "#C9C6BF", accent: PAL.lime },
+  masthead: {
+    bg: PAL.ink,
+    fg: PAL.paper,
+    sub: "#C2C6CF",
+    faint: "#8E94A0",
+    accent: PAL.yellow,
+    coral: PAL.coral,
+    rule: "#2D313B",
+    ruleStrong: "#434957",
+    panel: "#21242C",
+  },
+  dossier: {
+    bg: PAL.yellow,
+    fg: PAL.ink,
+    sub: "#3E3415",
+    faint: "#5C4E22",
+    accent: PAL.coral,
+    slate: PAL.slate,
+    rule: "#DEC278",
+    ruleStrong: PAL.ink,
+    panel: "#F5D786",
+  },
+  rhythm: {
+    bg: PAL.slate,
+    fg: PAL.paper,
+    sub: "#EAE5D9",
+    faint: "#D2CEC4",
+    accent: PAL.yellow,
+    coral: PAL.coral,
+    rule: "#6F7784",
+    ruleStrong: "#8B93A0",
+    panel: "#4F5661",
+  },
+  colophon: {
+    bg: PAL.ink,
+    fg: PAL.paper,
+    sub: "#C2C6CF",
+    faint: "#8E94A0",
+    accent: PAL.yellow,
+    coral: PAL.coral,
+    rule: "#2D313B",
+  },
 };
 
-// Neutral (calm) surfaces per GitHub theme.
+// Adaptive neutral editorial sheets for GitHub Light & Dark mode.
 export const THEMES = {
   light: {
     name: "light",
     surface: "#F7F3EA",
-    stroke: "#E5DFD2",
-    tile: "#FFFDF8",
-    text: PAL.ink,
+    panel: "#FFFDF8",
+    rule: "#DDD6C5",
+    ruleStrong: "#181A1F",
+    text: "#181A1F",
     muted: "#59606B",
-    faint: "#857F70",
+    faint: "#6E695E",
+    accent: "#B83D2A", // WCAG AA (>= 5.2:1) on Paper
+    accentSoft: "#FFE39A",
+    accentInk: "#181A1F",
+    coral: "#FF7A66",
     track: "#E5DFD2",
   },
   dark: {
     name: "dark",
-    surface: "#1E2027",
-    stroke: "#2C2F38",
-    tile: "#262932",
-    text: PAL.paper,
-    muted: "#A9AEB8",
-    faint: "#7B8190",
-    track: "#2E313B",
+    surface: "#1C1E24",
+    panel: "#23262E",
+    rule: "#2F333E",
+    ruleStrong: "#F7F3EA",
+    text: "#F7F3EA",
+    muted: "#A6ACB8",
+    faint: "#8C92A0",
+    accent: "#FFE39A", // WCAG AA (>= 13:1) on Dark Ink
+    accentSoft: "#FFE39A",
+    accentInk: "#181A1F",
+    coral: "#FF7A66",
+    track: "#2D313B",
   },
 };
-
-// Calm cards each get ONE accent from their group's colour. `shape` is decorative;
-// `light` / `dark` are readable text tones on the matching surface.
-export const GROUP = {
-  experience: { shape: PAL.orange, light: "#C2402C", dark: PAL.orange },
-  education: { shape: PAL.lime, light: "#8A6500", dark: PAL.lime },
-  stack: { shape: PAL.orange, light: "#C2402C", dark: PAL.orange },
-  projects: { shape: PAL.lime, light: "#8A6500", dark: PAL.lime },
-  shipped: { shape: PAL.orange, light: "#C2402C", dark: PAL.orange },
-  writing: { shape: PAL.pink, light: "#C2402C", dark: PAL.pink },
-  connect: { shape: PAL.orange, light: "#C2402C", dark: PAL.lime },
-  now: { shape: PAL.lime, light: "#8A6500", dark: PAL.lime },
-  more: { shape: PAL.blue, light: PAL.blue, dark: PAL.lime },
-};
-export const accentText = (group, t) => GROUP[group][t.name];
-
-// Rotating colours for per-item tiles (projects) and chart series on loud cards.
-export const CYCLE = [PAL.lime, PAL.blue, PAL.orange, PAL.violet, PAL.pink, PAL.teal];
