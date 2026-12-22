@@ -1,0 +1,112 @@
+{
+  "name": "Yehemia Gwan",
+  "handle": "Yehemia",
+  "headline": "Information Systems Student",
+  "tagline": "Mobile, web and backend developer, diving deeper into Go.",
+  "location": "Salatiga, Central Java, Indonesia",
+  "availability": "Open to collaborate",
+  "current": {
+    "role": "Assistant Lecturer",
+    "company": "Satya Wacana Christian University (UKSW)",
+    "since": "2025-01"
+  },
+  "experience": [
+    {
+      "role": "Assistant Lecturer",
+      "company": "Satya Wacana Christian University (UKSW)",
+      "start": "2025-01",
+      "end": null,
+      "highlights": [
+        "Teaching OOP, Python and web fundamentals",
+        "Guiding students in system analysis and design"
+      ]
+    },
+    {
+      "role": "Mobile Application Developer",
+      "company": "MEDIA DATA SOLUSINDO",
+      "start": "2026-02",
+      "end": "2026-07",
+      "highlights": [
+        "Built and released a cross-platform property management SaaS app with in-app subscriptions and automated daily push notifications.",
+        "Used Flutter, Dart, Provider, Riverpod, Firebase (Auth, FCM, Cloud Functions), and RevenueCat to deploy on Google Play Store and App Store."
+      ] 
+    },
+    {
+      "role": "Frontend Engineer",
+      "company": "PT KREASI ORANG MUDA (KREASI X)",
+      "start": "2025-11",
+      "end": "2026-01",
+      "highlights": [
+        "Built a responsive e-commerce website and a web-based Point of Sale (POS) interface, connecting dynamic data with the backend team.",
+        "Used Next.js, Tailwind CSS, HTML, CSS, Bootstrap, and REST APIs."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Information Systems",
+      "school": "Satya Wacana Christian University (UKSW)",
+      "year": "Student"
+    }
+  ],
+  "courses": [
+    { "name": "Analysis & Design of Information Systems", "topic": "System analysis, design, modeling, Design System" },
+    { "name": "Object Oriented Programming", "topic": "Classes, inheritance, polymorphism, Java" },
+    { "name": "Dasar Pemrograman Sistem Informasi", "topic": "Python fundamentals" },
+    { "name": "Pengenalan Teknologi Informasi", "topic": "HTML, CSS, JavaScript, Bootstrap, Figma" }
+  ],
+  "certifications": [],
+  "projects": [
+    {
+      "name": "BotaniRent",
+      "description": "Hybrid retail and outdoor gear rental POS with unified checkout, Kanban equipment tracking, and Midtrans QRIS payments.",
+      "stack": ["SvelteKit", "Supabase", "PostgreSQL", "Flutter", "Midtrans"],
+      "repo": null,
+      "url": "https://botanirent.vercel.app/"
+    },
+    {
+      "name": "Smart Photo Curation Assistant",
+      "description": "Computer Vision photo curation platform that helps photographers review facial expressions and organize selections. Built with Next.js, FastAPI, Celery, and ONNX Runtime CPU, using Cloudflare R2 and TiDB Cloud—deployed on Vercel without a VPS.",
+      "stack": [
+        "Next.js 16",
+        "Tailwind CSS v4",
+        "FastAPI",
+        "Python 3.12",
+        "Celery",
+        "ONNX Runtime",
+        "TiDB Cloud",
+        "Cloudflare R2",
+        "Upstash Redis",
+        "Vercel",
+        "Docker"
+      ],
+      "repo": "Yehemia/smart-photo-curation-web",
+      "extra_repos": ["Yehemia/smart-photo-curation-backend"],
+      "url": "https://smart-photo-curation-web.vercel.app/"
+    }
+  ],
+  "projects_auto": {
+    "enabled": true,
+    "total": 6,
+    "exclude": ["Yehemia"],
+    "note": "Fills the Projects grid up to `total` with recently pushed own non-fork PUBLIC repos not already featured. Private projects only appear if listed in projects[]."
+  },
+  "now": "Deepening backend engineering with Go and building mobile apps with Flutter.",
+  "studying": "Information Systems at UKSW, hiking and climbing on the side.",
+  "skillicons": {
+    "dev": "go,dart,py,rust,java,js,ts,flutter,react,nextjs,svelte,tailwind,fastapi,flask,nodejs",
+    "infra": "postgres,mysql,firebase,supabase,cloudflare",
+    "tools": "git,docker,vscode,antigravity"
+  },
+  "socials": [
+    { "label": "Website", "url": "https://gwanversee.my.id/", "icon": "website", "handle": "gwanversee.my.id" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/yehemiagwan/", "icon": "linkedin", "handle": "in/yehemiagwan" },
+    { "label": "Instagram", "url": "https://www.instagram.com/yh.wann", "icon": "instagram", "handle": "@yh.wann" }
+  ],
+  "email": "fortir64@gmail.com",
+  "website": "https://gwanversee.my.id",
+  "linkedin": {
+    "experience": "https://www.linkedin.com/in/yehemiagwan/details/experience/"
+  },
+  "cv": null
+}
