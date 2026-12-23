@@ -3,6 +3,20 @@ import { graphql } from "./client.mjs";
 import { USER_META, CONTRIB_YEAR, CONTRIB_RECENT, REPOS_PAGE, REPO_META } from "./queries.mjs";
 
 const iso = (d) => d.toISOString();
+const DAY_MS = 86400000;
+
+// Non-overlapping UTC-day windows (max 365 inclusive days each) so all-time sums never double count.
+export function yearWindows(createdAt, now) {
+  const startUTC = Date.UTC(createdAt.getUTCFullYear(), createdAt.getUTCMonth(), createdAt.getUTCDate());
+  const todayUTC = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const windows = [];
+  for (let day = startUTC; day <= todayUTC; day += 365 * DAY_MS) {
+    const endDay = Math.min(day + 364 * DAY_MS, todayUTC);
+    const to = new Date(Math.min(endDay + DAY_MS - 1, now.getTime()));
+    windows.push({ from: new Date(day), to });
+  }
+  return windows;
+}
 
 export async function collect(profile) {
   const login = profile.handle;
@@ -10,36 +24,29 @@ export async function collect(profile) {
   const createdAt = new Date(meta.createdAt);
   const now = new Date();
 
-  // --- all-time: one contributionsCollection per year since account creation (1-year API cap)
+  // --- all-time: disjoint UTC-day windows (never mixed with the re-anchored recent heatmap query)
   const allTime = {
     contributions: 0, commits: 0, prs: 0, issues: 0, reviews: 0, restricted: 0,
   };
-  let recentCC = null;
-  for (let from = new Date(createdAt); from < now; ) {
-    const to = new Date(Math.min(from.getTime() + 365 * 86400000, now.getTime()));
-    const isLast = to.getTime() >= now.getTime();
-    const q = isLast ? CONTRIB_RECENT : CONTRIB_YEAR;
-    // Last window: anchor to exactly (now - 1 year) so heatmap covers the full last year.
-    const f = isLast ? new Date(now.getTime() - 365 * 86400000) : from;
-    const cc = (await graphql(q, { login, from: iso(f), to: iso(to) })).user.contributionsCollection;
-    if (isLast) {
-      recentCC = cc;
-      // avoid double counting the overlap between the previous window and the re-anchored last one
-      const overlapDays = cc.contributionCalendar.weeks
-        .flatMap((w) => w.contributionDays)
-        .filter((d) => new Date(d.date + "T00:00:00Z") < from);
-      allTime.contributions -= overlapDays.reduce((a, d) => a + d.contributionCount, 0);
+  const allDays = new Map();
+  for (const { from, to } of yearWindows(createdAt, now)) {
+    const cc = (await graphql(CONTRIB_YEAR, { login, from: iso(from), to: iso(to) })).user.contributionsCollection;
+    for (const d of cc.contributionCalendar.weeks.flatMap((w) => w.contributionDays)) {
+      allDays.set(d.date, Math.max(allDays.get(d.date) || 0, d.contributionCount));
     }
-    allTime.contributions += cc.contributionCalendar.totalContributions;
     allTime.commits += cc.totalCommitContributions;
     allTime.prs += cc.totalPullRequestContributions;
     allTime.issues += cc.totalIssueContributions;
     allTime.reviews += cc.totalPullRequestReviewContributions;
     allTime.restricted += cc.restrictedContributionsCount;
-    from = to;
   }
+  allTime.contributions = [...allDays.values()].reduce((a, c) => a + c, 0);
   // restricted (private) contributions count toward commits-ish activity; keep separate too
   allTime.commits += allTime.restricted;
+
+  // --- recent: separate 1-year window anchored to (now - 365 days) for heatmap & commit-weighted languages
+  const recentFrom = new Date(now.getTime() - 365 * DAY_MS);
+  const recentCC = (await graphql(CONTRIB_RECENT, { login, from: iso(recentFrom), to: iso(now) })).user.contributionsCollection;
 
   // --- repositories: paginate all owned repos
   let cursor = null, repoNodes = [], repoTotal = 0;

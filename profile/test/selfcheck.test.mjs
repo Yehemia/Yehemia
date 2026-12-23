@@ -12,6 +12,7 @@ import { sanitizeIcon, loadStackIcons } from "../src/icons.mjs";
 import { renderReadme } from "../src/readme.mjs";
 import { SLOT } from "../src/cards/kit.mjs";
 import { R } from "../src/render/theme.mjs";
+import { yearWindows } from "../src/github/collect.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SIZE_BUDGET = 150 * 1024;
@@ -44,6 +45,27 @@ test("empty language input", () => {
 
 test("yearsOnGitHub", () => {
   assert.equal(yearsOnGitHub("2021-03-04T00:00:00Z", new Date("2026-12-19T00:00:00Z")), 5);
+});
+
+test("yearWindows produces contiguous non-overlapping UTC windows <= 365 days", () => {
+  const created = new Date("2024-08-28T11:39:23Z");
+  const now = new Date("2026-12-23T13:15:50Z");
+  const wins = yearWindows(created, now);
+  assert.equal(wins.length, 3);
+  assert.equal(wins[0].from.toISOString(), "2024-08-28T00:00:00.000Z");
+  assert.equal(wins[0].to.toISOString(), "2025-08-27T23:59:59.999Z");
+  assert.equal(wins[1].from.toISOString(), "2025-08-28T00:00:00.000Z");
+  assert.equal(wins[1].to.toISOString(), "2026-08-27T23:59:59.999Z");
+  assert.equal(wins[2].from.toISOString(), "2026-08-28T00:00:00.000Z");
+  assert.equal(wins[2].to.toISOString(), now.toISOString());
+  for (let i = 0; i < wins.length; i++) {
+    assert.ok(wins[i].to.getTime() - wins[i].from.getTime() < 365 * 86400000);
+    if (i > 0) assert.equal(wins[i].from.getTime() - wins[i - 1].to.getTime(), 1);
+  }
+  const sameDay = yearWindows(new Date("2026-12-23T01:00:00Z"), new Date("2026-12-23T20:00:00Z"));
+  assert.equal(sameDay.length, 1);
+  assert.equal(sameDay[0].from.toISOString(), "2026-12-23T00:00:00.000Z");
+  assert.equal(sameDay[0].to.toISOString(), "2026-12-23T20:00:00.000Z");
 });
 
 test("profile.json validates", async () => {
