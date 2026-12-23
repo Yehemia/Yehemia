@@ -10,26 +10,21 @@
   "followers": 9,
   "following": 7,
   "allTime": {
-    "contributions": 1300,
-    "commits": 1766,
+    "contributions": 1311,
+    "commits": 1777,
     "prs": 3,
     "issues": 0,
     "reviews": 0,
-    "restricted": 1583
+    "restricted": 1596
   },
   "recent": {
-    "contributions": 739,
-    "commits": 729,
+    "contributions": 749,
+    "commits": 740,
     "prs": 3,
     "issues": 0,
     "reviews": 0,
-    "restricted": 566,
+    "restricted": 579,
     "days": [
-      {
-        "date": "2025-12-22",
-        "contributionCount": 1,
-        "weekday": 1
-      },
       {
         "date": "2025-12-23",
         "contributionCount": 3,
@@ -1852,8 +1847,13 @@
       },
       {
         "date": "2026-12-22",
-        "contributionCount": 7,
+        "contributionCount": 18,
         "weekday": 2
+      },
+      {
+        "date": "2026-12-23",
+        "contributionCount": 0,
+        "weekday": 3
       }
     ],
     "languageWeights": [
@@ -1970,23 +1970,6 @@
         "weight": 2,
         "edges": [
           {
-            "size": 12264,
-            "node": {
-              "name": "HTML"
-            }
-          },
-          {
-            "size": 3073,
-            "node": {
-              "name": "JavaScript"
-            }
-          }
-        ]
-      },
-      {
-        "weight": 2,
-        "edges": [
-          {
             "size": 95466,
             "node": {
               "name": "Dart"
@@ -2038,8 +2021,8 @@
     ]
   },
   "repos": {
-    "total": 11,
-    "public": 11,
+    "total": 10,
+    "public": 10,
     "private": 0,
     "stars": 2,
     "forks": 0,
@@ -2115,23 +2098,6 @@
             "size": 650,
             "node": {
               "name": "Mako"
-            }
-          }
-        ]
-      },
-      {
-        "weight": 1,
-        "edges": [
-          {
-            "size": 12264,
-            "node": {
-              "name": "HTML"
-            }
-          },
-          {
-            "size": 3073,
-            "node": {
-              "name": "JavaScript"
             }
           }
         ]
@@ -2310,15 +2276,6 @@
       "pushedAt": "2026-12-20"
     },
     {
-      "name": "Practice-Web-PTI",
-      "url": "https://github.com/Yehemia/Practice-Web-PTI",
-      "description": null,
-      "language": "HTML",
-      "homepage": null,
-      "stars": 0,
-      "pushedAt": "2026-11-10"
-    },
-    {
       "name": "invitato-assessment",
       "url": "https://github.com/Yehemia/invitato-assessment",
       "description": null,
@@ -2350,6 +2307,15 @@
       "url": "https://github.com/Yehemia/Air-Canvas",
       "description": null,
       "language": "Python",
+      "homepage": null,
+      "stars": 0,
+      "pushedAt": "2025-11-08"
+    },
+    {
+      "name": "todo_app_pro",
+      "url": "https://github.com/Yehemia/todo_app_pro",
+      "description": null,
+      "language": "Dart",
       "homepage": null,
       "stars": 0,
       "pushedAt": "2025-11-08"
