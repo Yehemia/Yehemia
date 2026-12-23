@@ -10,16 +10,16 @@
   "followers": 9,
   "following": 7,
   "allTime": {
-    "contributions": 1313,
-    "commits": 1779,
+    "contributions": 1309,
+    "commits": 1295,
     "prs": 3,
     "issues": 0,
     "reviews": 0,
-    "restricted": 1598
+    "restricted": 1124
   },
   "recent": {
-    "contributions": 751,
-    "commits": 742,
+    "contributions": 752,
+    "commits": 743,
     "prs": 3,
     "issues": 0,
     "reviews": 0,
@@ -1852,7 +1852,7 @@
       },
       {
         "date": "2026-12-23",
-        "contributionCount": 2,
+        "contributionCount": 3,
         "weekday": 3
       }
     ],
@@ -1933,7 +1933,7 @@
         ]
       },
       {
-        "weight": 13,
+        "weight": 14,
         "edges": [
           {
             "size": 90086,
