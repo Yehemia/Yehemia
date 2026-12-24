@@ -18,18 +18,13 @@
     "restricted": 1124
   },
   "recent": {
-    "contributions": 752,
-    "commits": 743,
+    "contributions": 749,
+    "commits": 740,
     "prs": 3,
     "issues": 0,
     "reviews": 0,
-    "restricted": 581,
+    "restricted": 578,
     "days": [
-      {
-        "date": "2025-12-23",
-        "contributionCount": 3,
-        "weekday": 2
-      },
       {
         "date": "2025-12-24",
         "contributionCount": 0,
@@ -1854,6 +1849,11 @@
         "date": "2026-12-23",
         "contributionCount": 3,
         "weekday": 3
+      },
+      {
+        "date": "2026-12-24",
+        "contributionCount": 0,
+        "weekday": 4
       }
     ],
     "languageWeights": [
@@ -1936,7 +1936,7 @@
         "weight": 14,
         "edges": [
           {
-            "size": 90086,
+            "size": 91722,
             "node": {
               "name": "JavaScript"
             }
@@ -2256,7 +2256,7 @@
         "weight": 1,
         "edges": [
           {
-            "size": 90086,
+            "size": 91722,
             "node": {
               "name": "JavaScript"
             }
