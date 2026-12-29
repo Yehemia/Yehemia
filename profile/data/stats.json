@@ -18,18 +18,13 @@
     "restricted": 1124
   },
   "recent": {
-    "contributions": 746,
-    "commits": 737,
+    "contributions": 740,
+    "commits": 731,
     "prs": 3,
     "issues": 0,
     "reviews": 0,
-    "restricted": 575,
+    "restricted": 569,
     "days": [
-      {
-        "date": "2025-12-28",
-        "contributionCount": 6,
-        "weekday": 0
-      },
       {
         "date": "2025-12-29",
         "contributionCount": 0,
@@ -1854,6 +1849,11 @@
         "date": "2026-12-28",
         "contributionCount": 0,
         "weekday": 1
+      },
+      {
+        "date": "2026-12-29",
+        "contributionCount": 0,
+        "weekday": 2
       }
     ],
     "languageWeights": [
