@@ -1,29 +1,29 @@
 {
   "login": "Yehemia",
   "latestRepo": {
-    "name": "legaeuy",
-    "url": "https://github.com/Yehemia/legaeuy",
+    "name": "StreakWick",
+    "url": "https://github.com/Yehemia/StreakWick",
     "description": null,
-    "pushedAt": "2026-12-20"
+    "pushedAt": "2026-12-30"
   },
   "createdAt": "2024-08-28T11:39:23Z",
   "followers": 9,
   "following": 7,
   "allTime": {
-    "contributions": 1309,
-    "commits": 1295,
+    "contributions": 1316,
+    "commits": 1301,
     "prs": 3,
     "issues": 0,
     "reviews": 0,
-    "restricted": 1124
+    "restricted": 1104
   },
   "recent": {
-    "contributions": 740,
-    "commits": 731,
+    "contributions": 747,
+    "commits": 737,
     "prs": 3,
     "issues": 0,
     "reviews": 0,
-    "restricted": 569,
+    "restricted": 549,
     "days": [
       {
         "date": "2025-12-30",
@@ -1852,7 +1852,7 @@
       },
       {
         "date": "2026-12-30",
-        "contributionCount": 0,
+        "contributionCount": 7,
         "weekday": 3
       }
     ],
@@ -1928,6 +1928,23 @@
             "size": 650,
             "node": {
               "name": "Mako"
+            }
+          }
+        ]
+      },
+      {
+        "weight": 26,
+        "edges": [
+          {
+            "size": 448509,
+            "node": {
+              "name": "Kotlin"
+            }
+          },
+          {
+            "size": 22775,
+            "node": {
+              "name": "JavaScript"
             }
           }
         ]
@@ -2021,8 +2038,8 @@
     ]
   },
   "repos": {
-    "total": 10,
-    "public": 10,
+    "total": 11,
+    "public": 11,
     "private": 0,
     "stars": 2,
     "forks": 0,
@@ -2073,6 +2090,23 @@
           },
           {
             "size": 577,
+            "node": {
+              "name": "JavaScript"
+            }
+          }
+        ]
+      },
+      {
+        "weight": 1,
+        "edges": [
+          {
+            "size": 448509,
+            "node": {
+              "name": "Kotlin"
+            }
+          },
+          {
+            "size": 22775,
             "node": {
               "name": "JavaScript"
             }
@@ -2267,6 +2301,15 @@
   },
   "recentRepos": [
     {
+      "name": "StreakWick",
+      "url": "https://github.com/Yehemia/StreakWick",
+      "description": null,
+      "language": "Kotlin",
+      "homepage": null,
+      "stars": 0,
+      "pushedAt": "2026-12-30"
+    },
+    {
       "name": "legaeuy",
       "url": "https://github.com/Yehemia/legaeuy",
       "description": null,
@@ -2307,15 +2350,6 @@
       "url": "https://github.com/Yehemia/Air-Canvas",
       "description": null,
       "language": "Python",
-      "homepage": null,
-      "stars": 0,
-      "pushedAt": "2025-11-08"
-    },
-    {
-      "name": "todo_app_pro",
-      "url": "https://github.com/Yehemia/todo_app_pro",
-      "description": null,
-      "language": "Dart",
       "homepage": null,
       "stars": 0,
       "pushedAt": "2025-11-08"
