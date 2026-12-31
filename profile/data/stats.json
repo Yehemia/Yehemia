@@ -26,11 +26,6 @@
     "restricted": 549,
     "days": [
       {
-        "date": "2025-12-30",
-        "contributionCount": 0,
-        "weekday": 2
-      },
-      {
         "date": "2025-12-31",
         "contributionCount": 0,
         "weekday": 3
@@ -1854,6 +1849,11 @@
         "date": "2026-12-30",
         "contributionCount": 7,
         "weekday": 3
+      },
+      {
+        "date": "2026-12-31",
+        "contributionCount": 0,
+        "weekday": 4
       }
     ],
     "languageWeights": [
@@ -1936,13 +1936,13 @@
         "weight": 26,
         "edges": [
           {
-            "size": 448509,
+            "size": 449952,
             "node": {
               "name": "Kotlin"
             }
           },
           {
-            "size": 22775,
+            "size": 27587,
             "node": {
               "name": "JavaScript"
             }
@@ -2100,13 +2100,13 @@
         "weight": 1,
         "edges": [
           {
-            "size": 448509,
+            "size": 449952,
             "node": {
               "name": "Kotlin"
             }
           },
           {
-            "size": 22775,
+            "size": 27587,
             "node": {
               "name": "JavaScript"
             }
