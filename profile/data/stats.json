@@ -1,35 +1,30 @@
 {
   "login": "Yehemia",
   "latestRepo": {
-    "name": "StreakWick",
-    "url": "https://github.com/Yehemia/StreakWick",
+    "name": "legaeuy",
+    "url": "https://github.com/Yehemia/legaeuy",
     "description": null,
-    "pushedAt": "2026-12-30"
+    "pushedAt": "2026-12-31"
   },
   "createdAt": "2024-08-28T11:39:23Z",
   "followers": 9,
   "following": 7,
   "allTime": {
-    "contributions": 1316,
-    "commits": 1301,
-    "prs": 3,
+    "contributions": 1321,
+    "commits": 1305,
+    "prs": 4,
     "issues": 0,
     "reviews": 0,
-    "restricted": 1104
+    "restricted": 1107
   },
   "recent": {
-    "contributions": 747,
-    "commits": 737,
-    "prs": 3,
+    "contributions": 752,
+    "commits": 741,
+    "prs": 4,
     "issues": 0,
     "reviews": 0,
-    "restricted": 549,
+    "restricted": 552,
     "days": [
-      {
-        "date": "2025-12-31",
-        "contributionCount": 0,
-        "weekday": 3
-      },
       {
         "date": "2026-01-01",
         "contributionCount": 0,
@@ -1852,34 +1847,39 @@
       },
       {
         "date": "2026-12-31",
-        "contributionCount": 0,
+        "contributionCount": 1,
         "weekday": 4
+      },
+      {
+        "date": "2027-01-01",
+        "contributionCount": 4,
+        "weekday": 5
       }
     ],
     "languageWeights": [
       {
-        "weight": 64,
+        "weight": 65,
         "edges": [
           {
-            "size": 511476,
+            "size": 511474,
             "node": {
               "name": "Rust"
             }
           },
           {
-            "size": 449489,
+            "size": 485287,
             "node": {
               "name": "TypeScript"
             }
           },
           {
-            "size": 72654,
+            "size": 101705,
             "node": {
               "name": "CSS"
             }
           },
           {
-            "size": 388,
+            "size": 387,
             "node": {
               "name": "HTML"
             }
@@ -2048,25 +2048,25 @@
         "weight": 1,
         "edges": [
           {
-            "size": 511476,
+            "size": 511474,
             "node": {
               "name": "Rust"
             }
           },
           {
-            "size": 449489,
+            "size": 485287,
             "node": {
               "name": "TypeScript"
             }
           },
           {
-            "size": 72654,
+            "size": 101705,
             "node": {
               "name": "CSS"
             }
           },
           {
-            "size": 388,
+            "size": 387,
             "node": {
               "name": "HTML"
             }
@@ -2301,6 +2301,15 @@
   },
   "recentRepos": [
     {
+      "name": "legaeuy",
+      "url": "https://github.com/Yehemia/legaeuy",
+      "description": null,
+      "language": "Rust",
+      "homepage": null,
+      "stars": 1,
+      "pushedAt": "2026-12-31"
+    },
+    {
       "name": "StreakWick",
       "url": "https://github.com/Yehemia/StreakWick",
       "description": null,
@@ -2308,15 +2317,6 @@
       "homepage": null,
       "stars": 0,
       "pushedAt": "2026-12-30"
-    },
-    {
-      "name": "legaeuy",
-      "url": "https://github.com/Yehemia/legaeuy",
-      "description": null,
-      "language": "Rust",
-      "homepage": null,
-      "stars": 1,
-      "pushedAt": "2026-12-20"
     },
     {
       "name": "invitato-assessment",
